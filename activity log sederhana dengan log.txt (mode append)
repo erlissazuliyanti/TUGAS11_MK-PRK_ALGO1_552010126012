@@ -1,0 +1,21 @@
+from datetime import datetime
+
+
+def catat(aktivitas):
+    """Menambahkan satu baris aktivitas ke log.txt (mode 'a')."""
+    waktu = datetime.now().strftime('%H:%M')
+    with open('log.txt', 'a') as f:
+        f.write(f'[{waktu}] {aktivitas}\n')
+
+
+catat('Program dijalankan')
+
+data = input('Masukkan data baru: ')
+catat('Data baru ditambahkan')
+
+catat('Program selesai')
+
+print('\nIsi log.txt saat ini:')
+with open('log.txt', 'r') as f:
+    for baris in f:
+        print(baris, end='')
